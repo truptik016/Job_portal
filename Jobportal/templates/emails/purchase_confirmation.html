@@ -1,0 +1,13 @@
+<!-- templates/emails/purchase_confirmation.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase Confirmation</title>
+</head>
+<body>
+    <h2>Thank you for your purchase, {{ user_subscription.user.username }}!</h2>
+    <p>Your subscription for <strong>{{ user_subscription.package.name }}</strong> has been successfully activated.</p>
+    <p>Start Date: {{ user_subscription.start_date }}</p>
+    <p>End Date: {{ user_subscription.end_date }}</p>
+</body>
+</html>

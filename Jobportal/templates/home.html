@@ -1,0 +1,7 @@
+{% for job in jobs %}
+<div class="card m-3 p-3">
+    <h3>{{ job.title }} at {{ job.company }}</h3>
+    <p>{{ job.location }}</p>
+    <a href="{% url 'job_detail' job.id %}" class="btn btn-primary">View Job</a>
+</div>
+{% endfor %}

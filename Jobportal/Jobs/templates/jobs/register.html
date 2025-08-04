@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Register - JobPortal{% endblock title %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100 py-4">
+    <div class="card shadow-lg border-0 rounded-xl overflow-hidden d-flex flex-column flex-lg-row" style="max-width: 900px; width: 100%;">
+
+        <!-- Left Section: Already Registered? -->
+        <div class="col-lg-6 p-4 bg-light text-primary d-flex flex-column justify-content-between align-items-center text-center text-lg-start">
+            <div>
+                <h2 class="h3 fw-bold mb-4">Already Registered?</h2>
+                <ul class="list-unstyled space-y-3 mb-4">
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Access your saved profile and applications.</span>
+                    </li>
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Manage job alerts and recommendations.</span>
+                    </li>
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Update your resume and profile anytime.</span>
+                    </li>
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Track your application status.</span>
+                    </li>
+                </ul>
+                <a href="{% url 'jobs:login' %}" class="btn btn-outline-primary btn-lg fw-bold rounded-lg"> {# <-- Ensure this is 'jobs:login' #}
+                    Login Here
+                </a>
+            </div>
+            <div class="mt-4">
+                <!-- Placeholder for the illustration image -->
+                <img src="https://placehold.co/300x200/E0F2F7/0288D1?text=Illustration" alt="Job Portal Illustration" class="img-fluid rounded">
+            </div>
+        </div>
+
+        <!-- Right Section: Registration Form -->
+        <div class="col-lg-6 p-4">
+            <h2 class="h3 fw-bold text-dark mb-4 text-center">Register</h2>
+
+            <!-- Django Messages (if any) -->
+            {% if messages %}
+                <ul class="list-unstyled mb-4">
+                    {% for message in messages %}
+                        <li class="alert alert-{{ message.tags }} p-2 mb-2 rounded-md text-sm" role="alert">
+                            {{ message }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form method="post" action="{% url 'jobs:register' %}" enctype="multipart/form-data"> {# <-- Ensure this is 'jobs:register' #}
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="id_full_name" class="form-label text-muted fw-medium">Full Name</label>
+                    <input type="text" id="id_full_name" name="full_name" class="form-control rounded-lg" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_email" class="form-label text-muted fw-medium">Email ID</label>
+                    <input type="email" id="id_email" name="email" class="form-control rounded-lg" placeholder="Enter your email ID" required>
+                </div>
+
+                <div class="mb-3 position-relative">
+                    <label for="id_password" class="form-label text-muted fw-medium">Password</label>
+                    <input type="password" id="id_password" name="password" class="form-control rounded-lg" placeholder="Enter Password" required>
+                    <span id="togglePassword" class="position-absolute end-0 top-50 translate-middle-y pe-3 cursor-pointer text-muted small" style="padding-top: 1.5rem;">Show</span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_mobile" class="form-label text-muted fw-medium">Mobile Number</label>
+                    <input type="tel" id="id_mobile" name="mobile" class="form-control rounded-lg" placeholder="Enter your mobile number" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-medium d-block">Your Experience</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="experience_type" value="fresher" id="id_fresher" checked>
+                        <label class="form-check-label" for="id_fresher">I'm a fresher</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="experience_type" value="experienced" id="id_experienced">
+                        <label class="form-check-label" for="id_experienced">I have work experience</label>
+                    </div>
+                </div>
+
+                <!-- Conditional fields for experienced users -->
+                <div id="experienced_fields" class="d-none">
+                    <div class="mb-3">
+                        <label for="id_current_city" class="form-label text-muted fw-medium">Current City</label>
+                        <input type="text" id="id_current_city" name="current_city" class="form-control rounded-lg" placeholder="Enter your current city">
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_total_experience" class="form-label text-muted fw-medium">Total Experience (Years)</label>
+                        <input type="number" id="id_total_experience" name="total_experience" class="form-control rounded-lg" placeholder="e.g., 2">
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_current_salary" class="form-label text-muted fw-medium">Current Salary (LPA)</label>
+                        <input type="number" step="0.1" id="id_current_salary" name="current_salary" class="form-control rounded-lg" placeholder="e.g., 5.5">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_resume" class="form-label text-muted fw-medium">Upload Resume</label>
+                    <input type="file" id="id_resume" name="resume" accept=".pdf,.doc,.docx" class="form-control">
+                    <div class="form-text text-muted">PDF, DOC, DOCX files only (max 5MB)</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold shadow-sm">
+                    Register Now
+                </button>
+            </form>
+
+            <div class="d-flex align-items-center my-4">
+                <div class="flex-grow-1 border-top border-secondary-subtle"></div>
+                <span class="flex-shrink-0 mx-3 text-muted">Or</span>
+                <div class="flex-grow-1 border-top border-secondary-subtle"></div>
+            </div>
+
+            <p class="text-center text-muted small">More registration options coming soon!</p>
+        </div>
+    </div>
+</div>
+<script>
+    // JavaScript to toggle password visibility
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('id_password');
+
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function (e) {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? 'Show' : 'Hide';
+        });
+    }
+
+    // JavaScript to toggle experienced fields based on radio button selection
+    const fresherRadio = document.getElementById('id_fresher');
+    const experiencedRadio = document.getElementById('id_experienced');
+    const experiencedFields = document.getElementById('experienced_fields');
+
+    function toggleExperiencedFields() {
+        if (experiencedRadio.checked) {
+            experiencedFields.classList.remove('d-none');
+            // Make experienced fields required if they are visible
+            experiencedFields.querySelectorAll('input').forEach(input => {
+                input.setAttribute('required', 'required');
+            });
+        } else {
+            experiencedFields.classList.add('d-none');
+            // Remove required attribute if fields are hidden
+            experiencedFields.querySelectorAll('input').forEach(input => {
+                input.removeAttribute('required');
+            });
+        }
+    }
+
+    // Add event listeners
+    fresherRadio.addEventListener('change', toggleExperiencedFields);
+    experiencedRadio.addEventListener('change', toggleExperiencedFields);
+
+    // Initial call to set visibility on page load
+    toggleExperiencedFields();
+</script>
+{% endblock content %}

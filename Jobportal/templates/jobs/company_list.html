@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="text-center mb-4">All Companies</h2>
+    <div class="row">
+        {% for company in companies %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center">
+                        <!-- Company "Logo" style -->
+                        <h4 class="card-title text-primary fw-bold" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+                            {{ company.name }}
+                        </h4>
+                        <p class="card-text">
+                            <strong>Industry:</strong> {{ company.company_industry }}<br>
+                            <strong>Employees:</strong> {{ company.company_employees }}
+                        </p>
+                        <a href="{% url 'jobs:company_detail' company.id %}" class="btn btn-outline-info mt-2">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+
+{% comment %} {% extends 'base.html' %}
+{% block content %}
+<h2>All Companies</h2>
+<ul>
+    {% for company in companies %}
+        <li>
+            <a href="{% url 'jobs:company_detail' company.id %}">{{ company.name }}</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %} {% endcomment %}

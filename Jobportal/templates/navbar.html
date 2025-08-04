@@ -1,0 +1,58 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">JobPortal</a> {# Changed to use url tag #}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'jobs:job_list' %}">Jobs</a> {# Changed to use url tag #}
+                </li>
+                <li class="nav-item">
+    <a class="nav-link" href="{% url 'jobs:company_list' %}">Companies</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'jobs:job_seeker_packs' %}">Services</a> {# Changed to use correct namespaced url tag #}
+                </li>
+            </ul>
+
+            <form action="/jobs/search/" class="d-flex mx-auto my-2 my-lg-0"> {# Changed to use url tag for search #}
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search jobs here" name="job" aria-label="Search jobs">
+                    <button class="btn btn-primary" type="submit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.088.12l3.493 3.493a1 1 0 0 0 1.414-1.414zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <div class="d-flex">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'jobs:dashboard' %}" class="btn btn-outline-success me-2">
+                        Welcome, {{ user.get_full_name|default:user.username }}! {# Display full name or username #}
+                    </a>
+                    <a href="{% url 'jobs:logout' %}" class="btn btn-danger">Logout</a> {# Logout button #}
+                {% else %}
+                    <a href="{% url 'jobs:login' %}" class="btn btn-outline-primary me-2">Login</a>
+                    <a href="{% url 'jobs:register' %}" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div>
+    </nav>
+        {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+</div>

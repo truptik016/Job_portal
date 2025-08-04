@@ -1,0 +1,161 @@
+/* Custom CSS for the Job Pack Comparison Page */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f7; /* Light background similar to the image */
+}
+
+/* Header Banner */
+.header-banner {
+    background-color: #0d6efd; /* A shade of blue similar to the image */
+    background-image: linear-gradient(to right, #0d6efd, #0b5ed7); /* Gradient for depth */
+    padding-top: 5rem; /* More padding at the top */
+    padding-bottom: 5rem; /* More padding at the bottom */
+    position: relative;
+    overflow: hidden; /* Hide anything outside the banner */
+}
+
+.header-banner h1 {
+    font-size: 2.8rem; /* Larger heading */
+    line-height: 1.2;
+}
+
+.header-banner p.lead {
+    font-size: 1.25rem;
+    max-width: 600px; /* Constrain text width */
+}
+
+/* Pricing Card in Header */
+.pricing-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    max-width: 320px; /* Fixed width for the card */
+}
+
+.pricing-card .card-header {
+    background-color: #f8f9fa; /* Lighter header for tabs */
+    padding-bottom: 0;
+}
+
+.pricing-card .nav-pills .nav-link {
+    color: #495057; /* Darker text for inactive tabs */
+    font-weight: 500;
+    padding: 0.75rem 0.5rem;
+    border-radius: 0.5rem;
+    margin: 0 5px; /* Space between tabs */
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.pricing-card .nav-pills .nav-link.active {
+    background-color: #e0f2f7; /* Lighter blue background for active tab */
+    color: #0d6efd; /* Blue text for active tab */
+    border-color: #0d6efd; /* Blue border for active tab */
+}
+
+.pricing-card .card-body {
+    padding: 1.5rem;
+}
+
+.pricing-card .card-text {
+    color: #343a40; /* Darker text for price */
+}
+
+.pricing-card sup {
+    font-size: 0.7em;
+    vertical-align: super;
+}
+
+.buy-now-btn {
+    background-color: #ffc107; /* Bootstrap warning color, similar to image */
+    border-color: #ffc107;
+    color: #343a40; /* Dark text on yellow button */
+    padding: 0.75rem 1.5rem;
+    font-size: 1.2rem;
+    border-radius: 0.5rem;
+}
+
+.buy-now-btn:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    color: #343a40;
+}
+
+/* Comparison Table */
+.comparison-table {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    overflow: hidden; /* For rounded corners on the table itself */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05); /* Subtle shadow */
+}
+
+.comparison-table th,
+.comparison-table td {
+    vertical-align: middle;
+    padding: 1rem 1.25rem;
+    border-color: #dee2e6; /* Light gray border for cells */
+}
+
+.comparison-table thead th {
+    background-color: #f8f9fa; /* Light header background */
+    font-weight: 600;
+    color: #343a40;
+    white-space: nowrap; /* Prevent wrapping in headers */
+}
+
+.comparison-table .feature-col {
+    width: 60%; /* Allocate more width for feature descriptions */
+    font-weight: 500;
+    color: #212529;
+}
+
+.comparison-table .plan-col {
+    width: 13.33%; /* Equal width for plan columns */
+}
+
+.comparison-table i.bi-check-circle-fill {
+    color: #0d6efd; /* Bootstrap primary blue for checkmarks */
+    font-size: 1.2em;
+}
+
+.comparison-table i.bi-circle {
+    color: #ced4da; /* Lighter grey for empty circles */
+    font-size: 1.2em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header-banner h1 {
+        font-size: 2rem;
+    }
+    .header-banner p.lead {
+        font-size: 1rem;
+    }
+    .pricing-card {
+        max-width: 100%; /* Full width on smaller screens */
+    }
+    .pricing-card .nav-pills .nav-item {
+        flex: 1 1 auto; /* Make tabs fill space */
+    }
+    .comparison-table .feature-col {
+        white-space: normal; /* Allow feature text to wrap */
+    }
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.75rem 0.5rem; /* Smaller padding on mobile */
+    }
+}
+
+@media (max-width: 576px) {
+    .header-banner {
+        padding: 3rem 1rem;
+    }
+    .comparison-table .feature-col,
+    .comparison-table .plan-col {
+        font-size: 0.9rem; /* Smaller font for table cells */
+    }
+    .comparison-table i {
+        font-size: 1em;
+    }
+}

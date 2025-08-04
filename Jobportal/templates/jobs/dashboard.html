@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+<style>
+.dashboard-container {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 50px auto;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #007bff;
+    font-size: 2.5em;
+    font-weight: bold;
+}
+.section-title {
+    font-size: 1.8em;
+    color: #343a40;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+.card {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.card h3 {
+    color: #007bff;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+.card p {
+    margin-bottom: 8px;
+    color: #495057;
+    font-size: 1.1em;
+}
+.card p strong {
+    color: #343a40;
+}
+.no-data-message {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 30px;
+    border: 1px dashed #ced4da;
+    border-radius: 8px;
+}
+.list-group {
+    list-style: none;
+    padding: 0;
+}
+.list-group-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #343a40;
+}
+.list-group-item:last-child {
+    border-bottom: none;
+}
+.list-group-item .feature-name {
+    flex: 1 1 auto;
+    font-weight: bold;
+    margin-right: 10px;
+}
+.list-group-item .feature-status {
+    color: #28a745;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.list-group-item .feature-status.disabled {
+    color: #dc3545;
+    font-weight: normal;
+}
+.action-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.action-links a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+}
+</style>
+
+<div class="dashboard-container">
+    <h1 class="dashboard-header">Welcome, {{ request.user.username }}!</h1>
+
+    <!-- Action Section -->
+    <div class="section-title">My Profile & Resume</div>
+    <div class="card action-links">
+        <a href="{% url 'jobs:edit_profile' %}">✏️ Edit Profile</a>
+        <a href="{% url 'jobs:upload_resume' %}">📎 Upload / Change Resume</a>
+        {% if user_profile.resume %}
+            <p><strong>Current Resume:</strong> <a href="{{ user_profile.resume.url }}" target="_blank">View Resume</a></p>
+        {% endif %}
+    </div>
+
+    <!-- Current Pack Section -->
+    <div class="section-title">Your Current Plan</div>
+    {% if current_pack %}
+        <div class="card">
+            <h3>{{ current_pack.get_name_display }} Pack</h3>
+            <p><strong>Price:</strong> ₹{{ current_pack.price|floatformat:2 }}</p>
+            {% if current_pack.discount_percentage > 0 %}
+                <p><strong>Discount:</strong> {{ current_pack.discount_percentage }}% OFF</p>
+                <p><strong>Original Price:</strong> ₹{{ current_pack.original_price|floatformat:2 }}</p>
+            {% endif %}
+            <p><strong>Duration:</strong> {{ current_pack.duration_days }} Days</p>
+            <p><strong>Description:</strong> {{ current_pack.description }}</p>
+
+            <h4 style="margin-top: 20px; color: #007bff;">Features Included:</h4>
+            <ul class="list-group">
+                {% if current_pack.free_profile_competes_with_fewer %}
+                    <li class="list-group-item"><span class="feature-name">Free Profile competes with fewer profiles</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.rank_higher_search %}
+                    <li class="list-group-item"><span class="feature-name">Rank Higher in Search results</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.profile_performance_boost %}
+                    <li class="list-group-item"><span class="feature-name">3 times Higher Profile Performance</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.highlighted_profile %}
+                    <li class="list-group-item"><span class="feature-name">Highlighted Profile in Naukri Database</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.priority_access_jobs %}
+                    <li class="list-group-item"><span class="feature-name">Get Priority Access to jobs</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.sms_job_alerts %}
+                    <li class="list-group-item"><span class="feature-name">Receive profile based jobs on SMS</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.expand_job_search_company_websites %}
+                    <li class="list-group-item"><span class="feature-name">Expand job search to company websites</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.send_direct_message_recruiter %}
+                    <li class="list-group-item"><span class="feature-name">Send Direct Message to any recruiter</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.exclusive_access_confidential_jobs %}
+                    <li class="list-group-item"><span class="feature-name">Exclusive access to confidential jobs</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+                {% if current_pack.guaranteed_jobs_interviews %}
+                    <li class="list-group-item"><span class="feature-name">Guaranteed Jobs & Interviews</span> <span class="feature-status">&#10003;</span></li>
+                {% endif %}
+            </ul>
+        </div>
+    {% else %}
+        <div class="no-data-message">
+            <p>You currently do not have an active job seeker pack.</p>
+            <p><a href="{% url 'jobs:job_seeker_packs' %}">Explore our plans</a> to boost your job search!</p>
+        </div>
+    {% endif %}
+
+    <!-- Subscription History -->
+    <div class="section-title">Your Recent Subscriptions</div>
+    {% if active_subscriptions %}
+        {% for subscription in active_subscriptions %}
+        <div class="card">
+            <h3>{{ subscription.service_pack.get_name_display }} ({{ subscription.get_payment_status_display }})</h3>
+            <p><strong>Transaction ID:</strong> {{ subscription.transaction_id }}</p>
+            <p><strong>Purchased On:</strong> {{ subscription.start_date|date:"F d, Y P" }}</p>
+            <p><strong>Expires On:</strong> {{ subscription.end_date|date:"F d, Y P" }}</p>
+            <p><strong>Amount Paid:</strong> ₹{{ subscription.service_pack.price|floatformat:2 }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-data-message">
+            <p>No active subscriptions found. Your past subscriptions may have expired.</p>
+            <p><a href="{% url 'jobs:job_seeker_packs' %}">Purchase a new plan</a> to continue enjoying premium features!</p>
+        </div>
+    {% endif %}
+
+   <!-- Applied Companies -->
+    <div class="section-title">Companies You've Applied To</div>
+    {% if applied_jobs %}
+        {% for job in applied_jobs %}
+            <div class="card">
+                <p><strong>Company:</strong> {{ job.job.company.name }}</p>
+                <p><strong>Job Title:</strong> {{ job.job.title }}</p>
+                <p><strong>Applied On:</strong> {{ job.applied_date|date:"F d, Y" }}</p>
+                <p><strong>Status:</strong> {{ job.get_status_display }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-data-message">
+            <p>You haven't applied to any jobs yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

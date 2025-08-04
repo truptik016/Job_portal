@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+
+{% comment %} 
+{% block title %}
+
+JobPortal - Login / Register
+{% endblock %}
+{% block style %}
+/* Custom styles for the Int    er font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Light gray background */
+}
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+/* Custom styling for the Google button for better visual */
+/* This rule is no longer strictly needed as the button is removed, but kept for reference if it were to be re-added */
+        .google-button {
+            background-color: #ffffff;
+            border: 1px solid #dadce0;
+            color: #3c4043;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+        .google-button:hover {
+            background-color: #f8f9fa;
+            border-color: #c5c7c9;
+        }
+        .google-button img {
+            margin-right: 0.75rem;
+            width: 20px;
+            height: 20px;
+        }
+        {% endblock %}
+        
+        {% block content %}
+        
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            
+            <div class="bg-white rounded-xl shadow-lg flex flex-col lg:flex-row max-w-4xl w-full overflow-hidden">
+
+                <!-- Left Section: New to JobPortal? -->
+                <div class="lg:w-1/2 p-8 bg-blue-50 text-blue-800 flex flex-col justify-between items-center text-center lg:text-left">
+                    <div>
+                <h2 class="text-3xl font-bold mb-6">New to JobPortal?</h2>
+                <ul class="space-y-4 text-lg mb-8">
+                    <li class="flex items-center justify-center lg:justify-start">
+                        <i class="fas fa-check-circle text-blue-600 mr-3"></i>
+                        <span>One click apply using JobPortal profile.</span>
+                    </li>
+                    <li class="flex items-center justify-center lg:justify-start">
+                        <i class="fas fa-check-circle text-blue-600 mr-3"></i>
+                        <span>Get relevant job recommendations.</span>
+                    </li>
+                    <li class="flex items-center justify-center lg:justify-start">
+                        <i class="fas fa-check-circle text-blue-600 mr-3"></i>
+                        <span>Showcase profile to top companies and consultants.</span>
+                    </li>
+                    <li class="flex items-center justify-center lg:justify-start">
+                        <i class="fas fa-check-circle text-blue-600 mr-3"></i>
+                        <span>Know application status on applied jobs.</span>
+                    </li>
+                </ul>
+                <a href="{% url 'jobs:register' %}" class="inline-block border border-blue-600 text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-100 transition duration-300 ease-in-out">
+                    Register for Free
+                </a>
+            </div>
+            <div class="mt-8 lg:mt-0">
+                <!-- Placeholder for the illustration image -->
+                <img src="https://placehold.co/300x200/E0F2F7/0288D1?text=Illustration" alt="Job Portal Illustration" class="max-w-full h-auto mx-auto">
+            </div>
+        </div>
+        
+        <!-- Right Section: Login Form -->
+        <div class="lg:w-1/2 p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Login</h2>
+            
+            <!-- Django Messages (if any) -->
+            {% if messages %}
+            <ul class="mb-4">
+                    {% for message in messages %}
+                    <li {% if message.tags %} class="p-3 mb-2 rounded-md text-sm {% if message.tags == 'error' %}bg-red-100 text-red-700{% elif message.tags == 'success' %}bg-green-100 text-green-700{% else %}bg-blue-100 text-blue-700{% endif %}"{% endif %}>
+                        {{ message }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+            <form method="post" action="{% url 'jobs:login' %}"> {# Replace 'login' with your actual login URL name #}
+                {% csrf_token %} {# Django's CSRF protection #}
+                
+                <div class="mb-4">
+                    <label for="id_username" class="block text-gray-700 text-sm font-medium mb-2">Email ID / Username</label>
+                    <input type="text" id="id_username" name="username" class="shadow-sm appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter Email ID / Username" required>
+                </div>
+                
+                <div class="mb-6 relative">
+                    <label for="id_password" class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <input type="password" id="id_password" name="password" class="shadow-sm appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter Password" required>
+                    <span id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-500 text-sm" style="top: 60%;">Show</span>
+                </div>
+                
+                <div class="text-right mb-6">
+                    <a href="#" class="text-blue-600 hover:underline text-sm font-medium">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition duration-300 ease-in-out shadow-md">
+                    Login
+                </button>
+            </form>
+            
+            <div class="text-center mt-6">
+                <a href="#" class="text-blue-600 hover:underline text-base font-semibold">Login with OTP</a>
+            </div>
+            
+            <div class="flex items-center my-6">
+                <div class="flex-grow border-t border-gray-300"></div>
+                <span class="flex-shrink mx-4 text-gray-500">Or</span>
+                <div class="flex-grow border-t border-gray-300"></div>
+            </div>
+
+            <!-- Removed Google Sign-in button as requested -->
+            <p class="text-center text-gray-500 text-sm">More login options coming soon!</p>
+        </div>
+    </div>
+</div>
+<script>
+        // JavaScript to toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('id_password');
+        
+        if (togglePassword && passwordInput) {
+            togglePassword.addEventListener('click', function (e) {
+                // toggle the type attribute
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                // toggle the text content
+                this.textContent = type === 'password' ? 'Show' : 'Hide';
+            });
+        }
+    </script>
+
+
+{% endblock content %} {% endcomment %}
+
+
+{% load widget_tweaks %} {# Load widget_tweaks for form field styling #}
+
+{% block title %}Login - JobPortal{% endblock title %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100 py-4">
+    <div class="card shadow-lg border-0 rounded-xl overflow-hidden d-flex flex-column flex-lg-row" style="max-width: 900px; width: 100%;">
+
+        <!-- Left Section: New to JobPortal? -->
+        <div class="col-lg-6 p-4 bg-light text-primary d-flex flex-column justify-content-between align-items-center text-center text-lg-start">
+            <div>
+                <h2 class="h3 fw-bold mb-4">New to JobPortal?</h2>
+                <ul class="list-unstyled space-y-3 mb-4">
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>One click apply using JobPortal profile.</span>
+                    </li>
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Get relevant job recommendations.</span>
+                    </li>
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Showcase profile to top companies and consultants.</span>
+                    </li>
+                    <li class="d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Know application status on applied jobs.</span>
+                    </li>
+                </ul>
+                <a href="{% url 'jobs:register' %}" class="btn btn-outline-primary btn-lg fw-bold rounded-lg">
+                    Register for Free
+                </a>
+            </div>
+            <div class="mt-4">
+                <!-- Placeholder for the illustration image -->
+                <img src="https://placehold.co/300x200/E0F2F7/0288D1?text=Illustration" alt="Job Portal Illustration" class="img-fluid rounded">
+            </div>
+        </div>
+
+        <!-- Right Section: Login Form -->
+        <div class="col-lg-6 p-4">
+            <h2 class="h3 fw-bold text-dark mb-4 text-center">Login</h2>
+
+            <!-- Django Messages (if any) -->
+            {% if messages %}
+                <ul class="list-unstyled mb-4">
+                    {% for message in messages %}
+                        <li class="alert alert-{{ message.tags }} p-2 mb-2 rounded-md text-sm" role="alert">
+                            {{ message }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form method="post" action="{% url 'jobs:login' %}">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger p-2 mb-2 rounded-md text-sm" role="alert">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <label for="{{ form.username.id_for_label }}" class="form-label text-muted fw-medium">Email ID / Username</label>
+                    {{ form.username|add_class:"form-control rounded-lg"|attr:"placeholder:Enter Email ID / Username"|attr:"required" }}
+                    {% if form.username.errors %}
+                        <div class="text-danger small mt-1">{% for error in form.username.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3 position-relative">
+                    <label for="{{ form.password.id_for_label }}" class="form-label text-muted fw-medium">Password</label>
+                    {{ form.password|add_class:"form-control rounded-lg"|attr:"placeholder:Enter Password"|attr:"required" }}
+                    <span id="togglePassword" class="position-absolute end-0 top-50 translate-middle-y pe-3 cursor-pointer text-muted small" style="padding-top: 1.5rem;">Show</span>
+                    {% if form.password.errors %}
+                        <div class="text-danger small mt-1">{% for error in form.password.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                </div>
+
+                <div class="text-end mb-4">
+                    <a href="#" class="text-primary text-decoration-none small fw-medium">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold shadow-sm">
+                    Login
+                </button>
+            </form>
+
+            
+
+            <div class="d-flex align-items-center my-4">
+                <div class="flex-grow-1 border-top border-secondary-subtle"></div>
+                <span class="flex-shrink-0 mx-3 text-muted">Or</span>
+                <div class="flex-grow-1 border-top border-secondary-subtle"></div>
+            </div>
+
+            <p class="text-center text-muted small">More login options coming soon!</p>
+        </div>
+    </div>
+</div>
+<script>
+    // JavaScript to toggle password visibility
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('id_password');
+
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function (e) {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? 'Show' : 'Hide';
+        });
+    }
+</script>
+{% endblock content %}

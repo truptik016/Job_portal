@@ -1,0 +1,90 @@
+
+{% block title %}{{ job.title }} at {{ job.company.name }}{% endblock %}
+
+{% block content %}
+<main style="max-width: 1200px; margin: 40px auto; font-family: Arial, sans-serif;">
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        
+        <!-- Left: Job Details -->
+        <div style="flex: 1 1 65%; background-color: #fff; padding: 30px; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 10px;">
+            <h2 style="margin-bottom: 5px;">{{ job.title }}</h2>
+            <h4 style="color: #777; margin-bottom: 20px;">{{ job.company.name }}</h4>
+
+            <p><strong>📍 Location:</strong> {{ job.locations }}</p>
+            <p><strong>💼 Experience:</strong> {{ job.experience_years }}</p>
+            <p><strong>💰 Salary:</strong> {{ job.salary_status }}</p>
+            <p><strong>📂 Category:</strong> {{ job.category }}</p>
+            <p><strong>🗓️ Posted:</strong> {{ job.posted_at|date:"d M Y" }}</p>
+            {% if job.apply_deadline %}
+                <p><strong>⏳ Apply Before:</strong> {{ job.apply_deadline|date:"d M Y" }}</p>
+            {% endif %}
+
+            <hr style="margin: 20px 0;">
+
+            <!-- Description -->
+            <h3 style="margin-top: 20px;">Job Description</h3>
+            <ul style="padding-left: 20px;">
+                {% for point in job.get_description_points %}
+                    <li>{{ point }}</li>
+                {% empty %}
+                    <li>No description provided.</li>
+                {% endfor %}
+            </ul>
+
+            <!-- Skills -->
+            <h3 style="margin-top: 20px;">Key Skills</h3>
+            <div style="margin-top: 10px;">
+                {% for skill in job.get_key_skills %}
+                    <span style="display: inline-block; background-color: #e0f0ff; color: #00507a; padding: 6px 12px; border-radius: 15px; margin: 5px 5px 0 0;">{{ skill }}</span>
+                {% empty %}
+                    <p>No skills listed.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Recruiter Info -->
+            {% if job.recruiter_name %}
+            <div style="margin-top: 30px;">
+                <h4>Recruiter Info</h4>
+                <p>{{ job.recruiter_name }}{% if job.recruiter_title %}, {{ job.recruiter_title }}{% endif %}</p>
+                {% if job.recruiter_linkedin_text %}
+                    <p>
+                        <a href="{{ job.recruiter_linkedin_text }}" target="_blank" style="color: #0072b1; text-decoration: none;">🔗 LinkedIn Profile</a>
+                    </p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Apply Section -->
+            <div style="margin-top: 30px;">
+                <form method="post" action="{% url 'jobs:apply_to_job' job.id %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if request.user %}
+                        <label for="resume" style="display: block; margin-bottom: 10px;"><strong>Upload Resume (optional):</strong></label>
+                        <input type="file" name="resume" id="resume" style="margin-bottom: 15px;">
+                        <br>
+                        <button type="submit" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px;">Apply Now</button>
+                    {% else %}
+                        <div style="padding: 10px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px;">
+                            You have already applied to this job.
+                        </div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Company Info -->
+        <div style="flex: 1 1 30%; background-color: #f8f9fa; padding: 25px; border-radius: 10px; box-shadow: 0 0 8px rgba(0,0,0,0.05);">
+            <h3 style="margin-bottom: 15px;">About the Company</h3>
+            <p><strong>Industry:</strong> {{ job.company.company_industry }}</p>
+            <p><strong>Employees:</strong> {{ job.company.company_employees }}</p>
+            {% if job.company.company_website %}
+                <p>
+                    <a href="{{ job.company.company_website }}" target="_blank" style="display: inline-block; margin-top: 10px; padding: 8px 16px; background-color: #17a2b8; color: white; text-decoration: none; border-radius: 4px;">Visit Website</a>
+                </p>
+            {% endif %}
+            <hr style="margin: 20px 0;">
+            <p>{{ job.company.company_about }}</p>
+        </div>
+    </div>
+</main>
+{% endblock %}
